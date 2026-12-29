@@ -1,21 +1,14 @@
 {
-  "updated": "2026-12-29T19:45:27.991119+00:00",
+  "updated": "2026-12-29T20:06:37.976208+00:00",
   "balance": 100.0,
   "open": [],
   "pending": [],
   "cards": [
     {
       "name": "GOLD",
-      "price": 3541.22,
-      "score": -63.1,
+      "price": 3541.98,
+      "score": -63.4,
       "candles": [
-        {
-          "t": 1798077600,
-          "o": 3621.57,
-          "h": 3635.09,
-          "l": 3619.95,
-          "c": 3634.37
-        },
         {
           "t": 1798081200,
           "o": 3634.58,
@@ -427,7 +420,14 @@
           "o": 3546.55,
           "h": 3547.01,
           "l": 3537.59,
-          "c": 3541.24
+          "c": 3542.09
+        },
+        {
+          "t": 1798574400,
+          "o": 3542.05,
+          "h": 3542.86,
+          "l": 3540.26,
+          "c": 3541.98
         }
       ],
       "grade": "B",
@@ -435,7 +435,7 @@
         "side": "SHORT",
         "leg_a": 3624.06,
         "leg_b": 3584.34,
-        "leg_end_i": 110,
+        "leg_end_i": 109,
         "fib": {
           "0.500": 3604.2,
           "0.618": 3608.88696,
@@ -450,7 +450,7 @@
         "risk_dist": 11.7174,
         "fvg_overlap": false,
         "sweep_before": false,
-        "dist_to_entry_pct": 2.008
+        "dist_to_entry_pct": 1.987
       },
       "votes": [
         {
@@ -458,28 +458,28 @@
           "role": "Trend scanner",
           "vote": "SHORT",
           "conf": 63,
-          "reason": "3/3 TF aligned, score -63 (15m -30 / 1h -70 / 4h -79)"
+          "reason": "3/3 TF aligned, score -63 (15m -30 / 1h -70 / 4h -80)"
         },
         {
           "agent": "FUND",
           "role": "News / macro",
           "vote": "SHORT",
-          "conf": 10,
-          "reason": "Headline sentiment +1, day -1.30%"
+          "conf": 27,
+          "reason": "Headline sentiment +0, day -1.36%"
         },
         {
           "agent": "BOOK",
           "role": "Liquidity proxy",
           "vote": "NO",
-          "conf": 4,
-          "reason": "Price at 4% of day range, ATR 0.39% (proxy, no order-book feed)"
+          "conf": 5,
+          "reason": "Price at 5% of day range, ATR 0.36% (proxy, no order-book feed)"
         },
         {
           "agent": "SKEPTIC",
           "role": "Risk critic",
           "vote": "VETO",
           "conf": 90,
-          "reason": "1h RSI 16 oversold"
+          "reason": "1h RSI 17 oversold"
         },
         {
           "agent": "SIZER",
@@ -514,7 +514,7 @@
           "role": "Trend regime + session",
           "vote": "NO",
           "conf": 62,
-          "reason": "ADX(1h) 25 (trending), off-session 19.8h UTC"
+          "reason": "ADX(1h) 25 (trending), off-session 20.1h UTC"
         },
         {
           "agent": "JOURNAL",
@@ -534,8 +534,8 @@
           "agent": "CANDLE",
           "role": "15m candle confirmation",
           "vote": "NO",
-          "conf": 0,
-          "reason": "15m body -97% in direction, rejection wick 3% \u2014 no confirmation yet"
+          "conf": 24,
+          "reason": "15m body 3% in direction, rejection wick 31% \u2014 no confirmation yet"
         },
         {
           "agent": "SPREAD",
@@ -549,7 +549,7 @@
           "role": "OTE zone quality",
           "vote": "NO",
           "conf": 40,
-          "reason": "Leg 3,624.06->3,584.34, OTE 0.705 @ 3,612.34, zone width 6.83, price 2.01% from entry"
+          "reason": "Leg 3,624.06->3,584.34, OTE 0.705 @ 3,612.34, zone width 6.83, price 1.99% from entry"
         },
         {
           "agent": "CONFLUENCE",
@@ -573,15 +573,8 @@
     {
       "name": "NASDAQ",
       "price": 27736.85,
-      "score": -46.3,
+      "score": -44.2,
       "candles": [
-        {
-          "t": 1797958800,
-          "o": 27395.35,
-          "h": 27395.35,
-          "l": 27288.25,
-          "c": 27358.45
-        },
         {
           "t": 1797962400,
           "o": 27358.75,
@@ -993,15 +986,22 @@
           "o": 27762.15,
           "h": 27776.85,
           "l": 27697.35,
-          "c": 27738.15
+          "c": 27717.65
+        },
+        {
+          "t": 1798574400,
+          "o": 27718.45,
+          "h": 27741.35,
+          "l": 27712.35,
+          "c": 27740.65
         }
       ],
-      "grade": "B",
+      "grade": "C",
       "setup": {
         "side": "SHORT",
         "leg_a": 28117.25,
         "leg_b": 27596.0,
-        "leg_end_i": 53,
+        "leg_end_i": 52,
         "fib": {
           "0.500": 27856.625,
           "0.618": 27918.1325,
@@ -1022,23 +1022,23 @@
         {
           "agent": "SCAN",
           "role": "Trend scanner",
-          "vote": "SHORT",
-          "conf": 46,
-          "reason": "2/3 TF aligned, score -46 (15m -69 / 1h -68 / 4h -5)"
+          "vote": "NO",
+          "conf": 44,
+          "reason": "2/3 TF aligned, score -44 (15m -68 / 1h -64 / 4h -5)"
         },
         {
           "agent": "FUND",
           "role": "News / macro",
-          "vote": "NO",
-          "conf": 2,
-          "reason": "Headline sentiment +1, day -0.71%"
+          "vote": "SHORT",
+          "conf": 14,
+          "reason": "Headline sentiment +0, day -0.71%"
         },
         {
           "agent": "BOOK",
           "role": "Liquidity proxy",
           "vote": "NO",
           "conf": 13,
-          "reason": "Price at 13% of day range, ATR 0.27% (proxy, no order-book feed)"
+          "reason": "Price at 13% of day range, ATR 0.25% (proxy, no order-book feed)"
         },
         {
           "agent": "SKEPTIC",
@@ -1065,8 +1065,8 @@
           "agent": "TIME MACHINE",
           "role": "Monte Carlo simulator",
           "vote": "SHORT",
-          "conf": 71,
-          "reason": "2,000 sims x 20 trades: median $103.89, 10th $95.93, 90th $112.52, EV +0.18R/trade"
+          "conf": 70,
+          "reason": "2,000 sims x 20 trades: median $103.89, 10th $95.93, 90th $109.57, EV +0.17R/trade"
         },
         {
           "agent": "STRUCTURE",
@@ -1079,8 +1079,8 @@
           "agent": "REGIME",
           "role": "Trend regime + session",
           "vote": "NO",
-          "conf": 43,
-          "reason": "ADX(1h) 17 (chop), off-session 19.8h UTC"
+          "conf": 46,
+          "reason": "ADX(1h) 18 (weak trend), off-session 20.1h UTC"
         },
         {
           "agent": "JOURNAL",
@@ -1101,14 +1101,14 @@
           "role": "15m candle confirmation",
           "vote": "NO",
           "conf": 0,
-          "reason": "15m body -0% in direction, rejection wick 0% \u2014 no confirmation yet"
+          "reason": "15m body -78% in direction, rejection wick 1% \u2014 no confirmation yet"
         },
         {
           "agent": "SPREAD",
           "role": "Cost / liquidity check",
           "vote": "SHORT",
-          "conf": 90,
-          "reason": "Spread 2.0% of 1h ATR (acceptable)"
+          "conf": 89,
+          "reason": "Spread 2.1% of 1h ATR (acceptable)"
         },
         {
           "agent": "FIB",
@@ -1138,16 +1138,9 @@
     },
     {
       "name": "SPX500",
-      "price": 7381.75,
-      "score": -6.3,
+      "price": 7389.9,
+      "score": -19.2,
       "candles": [
-        {
-          "t": 1797958800,
-          "o": 7298.7,
-          "h": 7299.9,
-          "l": 7277.9,
-          "c": 7290.4
-        },
         {
           "t": 1797962400,
           "o": 7290.7,
@@ -1557,61 +1550,68 @@
         {
           "t": 1798570800,
           "o": 7383.9,
-          "h": 7390.4,
+          "h": 7391.4,
           "l": 7380.1,
-          "c": 7390.4
+          "c": 7388.4
+        },
+        {
+          "t": 1798574400,
+          "o": 7387.9,
+          "h": 7391.9,
+          "l": 7386.9,
+          "c": 7391.6
         }
       ],
       "grade": "C",
       "setup": {
         "side": "SHORT",
-        "leg_a": 7399.0,
-        "leg_b": 7379.0,
-        "leg_end_i": 60,
+        "leg_a": 7419.9,
+        "leg_b": 7377.1,
+        "leg_end_i": 78,
         "fib": {
-          "0.500": 7389.0,
-          "0.618": 7391.36,
-          "0.705": 7393.1,
-          "0.790": 7394.8
+          "0.500": 7398.5,
+          "0.618": 7403.5504,
+          "0.705": 7407.274,
+          "0.790": 7410.912
         },
-        "entry": 7393.1,
-        "sl": 7399.0,
-        "tp1": 7384.25,
-        "tp2": 7381.3,
-        "tp3": 7375.4,
-        "risk_dist": 5.9,
-        "fvg_overlap": false,
+        "entry": 7407.274,
+        "sl": 7419.9,
+        "tp1": 7388.335,
+        "tp2": 7382.022,
+        "tp3": 7369.396,
+        "risk_dist": 12.626,
+        "fvg_overlap": true,
         "sweep_before": true,
-        "dist_to_entry_pct": 0.154
+        "dist_to_entry_pct": 0.235
       },
       "votes": [
         {
           "agent": "SCAN",
           "role": "Trend scanner",
           "vote": "NO",
-          "conf": 6,
-          "reason": "1/3 TF aligned, score -6 (15m -65 / 1h +2 / 4h +62)"
+          "conf": 19,
+          "reason": "2/3 TF aligned, score -19 (15m -55 / 1h +28 / 4h +62)"
         },
         {
           "agent": "FUND",
           "role": "News / macro",
-          "vote": "NO",
-          "conf": 6,
-          "reason": "Headline sentiment +1, day -0.50%"
+          "vote": "SHORT",
+          "conf": 8,
+          "reason": "Headline sentiment +0, day -0.39%"
         },
         {
           "agent": "BOOK",
           "role": "Liquidity proxy",
-          "vote": "NO",
-          "conf": 12,
-          "reason": "Price at 12% of day range, ATR 0.23% (proxy, no order-book feed)"
+          "vote": "SHORT",
+          "conf": 32,
+          "reason": "Price at 32% of day range, ATR 0.24% (proxy, no order-book feed)"
         },
         {
           "agent": "SKEPTIC",
           "role": "Risk critic",
-          "vote": "VETO",
-          "conf": 90,
-          "reason": "Timeframes disagree"
+          "vote": "SHORT",
+          "conf": 60,
+          "reason": "No red flag"
         },
         {
           "agent": "SIZER",
@@ -1631,8 +1631,8 @@
           "agent": "TIME MACHINE",
           "role": "Monte Carlo simulator",
           "vote": "NO",
-          "conf": 43,
-          "reason": "2,000 sims x 20 trades: median $98.52, 10th $90.97, 90th $106.69, EV -0.06R/trade"
+          "conf": 52,
+          "reason": "2,000 sims x 20 trades: median $101.17, 10th $93.42, 90th $109.57, EV +0.02R/trade"
         },
         {
           "agent": "STRUCTURE",
@@ -1645,8 +1645,8 @@
           "agent": "REGIME",
           "role": "Trend regime + session",
           "vote": "SHORT",
-          "conf": 75,
-          "reason": "ADX(1h) 30 (trending), off-session 19.8h UTC"
+          "conf": 76,
+          "reason": "ADX(1h) 30 (trending), off-session 20.1h UTC"
         },
         {
           "agent": "JOURNAL",
@@ -1666,39 +1666,39 @@
           "agent": "CANDLE",
           "role": "15m candle confirmation",
           "vote": "NO",
-          "conf": 17,
-          "reason": "15m body -34% in direction, rejection wick 58% \u2014 no confirmation yet"
+          "conf": 0,
+          "reason": "15m body -41% in direction, rejection wick 38% \u2014 no confirmation yet"
         },
         {
           "agent": "SPREAD",
           "role": "Cost / liquidity check",
-          "vote": "NO",
-          "conf": 34,
-          "reason": "Spread 13.3% of 1h ATR (too wide \u2014 cost eats edge)"
+          "vote": "SHORT",
+          "conf": 42,
+          "reason": "Spread 11.6% of 1h ATR (acceptable)"
         },
         {
           "agent": "FIB",
           "role": "OTE zone quality",
           "vote": "SHORT",
           "conf": 85,
-          "reason": "Leg 7,399.00->7,379.00, OTE 0.705 @ 7,393.10, zone width 3.44, price 0.15% from entry"
+          "reason": "Leg 7,419.90->7,377.10, OTE 0.705 @ 7,407.27, zone width 7.36, price 0.23% from entry"
         },
         {
           "agent": "CONFLUENCE",
           "role": "Sweep/FVG/session stack",
-          "vote": "NO",
-          "conf": 33,
-          "reason": "no FVG overlap, liquidity swept before leg, off-killzone (1/3)"
+          "vote": "SHORT",
+          "conf": 67,
+          "reason": "FVG overlaps OTE zone, liquidity swept before leg, off-killzone (2/3)"
         },
         {
           "agent": "PRECISION",
           "role": "Level accuracy / RR",
           "vote": "SHORT",
           "conf": 90,
-          "reason": "Entry 7,393.10 SL 7,399.00 TP1 7,384.25 TP2 7,381.30 TP3 7,375.40 = 2.0R to TP2, 50% partial +1.5R then SL->entry, expiry 24h"
+          "reason": "Entry 7,407.27 SL 7,419.90 TP1 7,388.34 TP2 7,382.02 TP3 7,369.40 = 2.0R to TP2, 50% partial +1.5R then SL->entry, expiry 24h"
         }
       ],
-      "agree": 7,
+      "agree": 12,
       "decision": "NO TRADE",
       "feed": "TV"
     }
@@ -1723,36 +1723,6 @@
       "title": "Gold prices fall as firm dollar, Fed rate hike expectations weigh on bullion",
       "score": -1,
       "tag": "Bearish"
-    },
-    {
-      "title": "Gold price sinks below $3,600 as US Dollar hits fresh 2026 high",
-      "score": 0,
-      "tag": "Neutral"
-    },
-    {
-      "title": "Japanese Yen holds steady as intervention risks counter US Dollar strength",
-      "score": 0,
-      "tag": "Neutral"
-    },
-    {
-      "title": "Gold slides to one-month low as hawkish Fed outlook weighs",
-      "score": -1,
-      "tag": "Bearish"
-    },
-    {
-      "title": "British Pound rises as US Consumer Confidence slips ahead of Fed minutes",
-      "score": 0,
-      "tag": "Neutral"
-    },
-    {
-      "title": "Canadian Dollar slips amid falling Oil prices and Fed-BoC policy divergence",
-      "score": -1,
-      "tag": "Bearish"
-    },
-    {
-      "title": "US Dollar Index Price Forecast: Consolidates recent gains with broader uptrend intact",
-      "score": 1,
-      "tag": "Bullish"
     }
   ],
   "alerts": []
