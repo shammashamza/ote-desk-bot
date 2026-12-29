@@ -340,6 +340,17 @@ def write_dashboard(desk):
         st = c["setup"]; side = st["side"] if st else "-"
         side_cls = "long" if side == "LONG" else "short" if side == "SHORT" else ""
         dec_cls = "trade" if c["decision"] != "NO TRADE" else "notrade"
+        pend = next((p for p in desk.get("pending", []) if p.get("name") == c["name"]), None)
+        run = next((p for p in desk.get("open", []) if p.get("name") == c["name"]), None)
+        if run:
+            order_status = f"🟢 RUNNING — {run['side']} filled @ {run['entry']:,.2f}" + (" · partial done, SL at entry" if run.get("partial_done") else "")
+            order_cls = "running"
+        elif pend:
+            order_status = f"🟡 ORDER PENDING — {pend['side']} limit @ {pend['entry']:,.2f} · waiting fill · expires {str(pend.get('expires',''))[:16]} UTC"
+            order_cls = "pending"
+        else:
+            order_status = "⚪ No order — no pending / running trade"
+            order_cls = "none"
         if st:
             # price ladder: TP3 TP2 TP1 ENTRY NOW SL (sorted by price desc)
             ladder_items = [("TP3 +3R", st["tp3"], "tp"), ("TP2 +2R", st["tp2"], "tp"),
@@ -365,6 +376,7 @@ def write_dashboard(desk):
           <div class=price>{c['price']:,.2f}</div></div>
           <div class="decision {dec_cls}">{c['decision']}<small>Grade {c['grade']} · {c['agree']}/16 agents</small></div></header>
           <div class=scorebar><div style="width:{min(100, abs(c['score']))}%" class="{'neg' if c['score']<0 else 'pos'}"></div></div>
+          <div class="order {order_cls}">{order_status}</div>
           <div class=meta><span>Score {c['score']:+.0f}</span><span>Feed {c['feed']}</span><span>Gate 11/16 · A/A+ only</span></div>
           <canvas class=chart data-candles='{json.dumps(c.get("candles", []))}'
             data-setup='{json.dumps(st)}' width=1640 height=760></canvas>
@@ -426,6 +438,10 @@ h2{margin:0;font-size:20px}h2 small{color:var(--mut);font-size:13px;font-weight:
 .decision.trade{background:linear-gradient(135deg,#0f766e,#14b8a6);color:#ecfdf5;
 box-shadow:0 10px 26px rgba(20,184,166,.4)}
 .decision.notrade{background:#12283f;color:var(--mut)}
+.order{margin:12px 0 4px;border-radius:14px;padding:11px 14px;font-weight:800;font-size:14.5px}
+.order.running{background:rgba(45,212,191,.16);color:var(--teal);border:1px solid rgba(45,212,191,.55)}
+.order.pending{background:rgba(227,179,65,.16);color:var(--gold);border:1px solid rgba(227,179,65,.6)}
+.order.none{background:var(--card2);color:var(--mut);border:1px solid var(--line)}
 .scorebar{height:8px;background:#12283f;border-radius:99px;overflow:hidden;margin:14px 0 8px}
 .scorebar div{height:100%;border-radius:99px;transition:width .6s}
 .scorebar .pos{background:linear-gradient(90deg,#0d9488,var(--teal))}
@@ -481,6 +497,10 @@ Entry at Fib 0.705 · TP1 +1.5R partial · TP2 +2R · 1% risk · Updated {desk['
 <div class=stat><b>{desk['closed']} · {desk['wins']}W</b><span>Closed</span></div></div>
 <button class=testbtn onclick="testPop()">🔔 Test trade pop-up</button>
 {sample}{cards}
+<section class=card><h2>🧾 Orders — Pending / Running</h2>
+{''.join(f"<div class='order running'>🟢 RUNNING — {p['name']} {p['side']} @ {p['entry']:,.2f} · SL {p['sl']:,.2f} · TP2 {p['tp2']:,.2f}{' · partial done' if p.get('partial_done') else ''}</div>" for p in desk.get('open', []))}
+{''.join(f"<div class='order pending'>🟡 PENDING — {p['name']} {p['side']} limit @ {p['entry']:,.2f} · SL {p['sl']:,.2f} · TP2 {p['tp2']:,.2f} · expires {str(p.get('expires',''))[:16]} UTC</div>" for p in desk.get('pending', []))}
+{'<p class=muted>No pending or running orders right now.</p>' if not desk.get('open') and not desk.get('pending') else ''}</section>
 <section class=card><h2>📊 Journal Stats</h2>
 <div class=stats>
 <div class=stat><b>{desk['closed']}</b><span>Closed</span></div>
