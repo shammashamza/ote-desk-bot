@@ -1,0 +1,122 @@
+//@version=6
+// SMS OTE — Fibonacci Optimal Trade Entry (clean indicator)
+// BOS impulse leg -> Fib 0.618-0.790 zone, entry 0.705, SL beyond leg
+// origin, TP1 +1.5R / TP2 +2R / TP3 +3R. Gold H1, US100/SPX M15-H1.
+// Paper/backtest basis: Dukascopy CFD 1H ~3y TP2R positive all markets.
+// Not financial advice. Verify on your feed before any use.
+indicator("SMS OTE — Fib Optimal Trade Entry", overlay=true,
+     max_boxes_count=60, max_lines_count=120, max_labels_count=120)
+
+pivotLen   = input.int(2, "Pivot length", minval=1, maxval=5)
+oteLevel   = input.float(0.705, "OTE entry level", minval=0.5, maxval=0.9, step=0.001)
+showZone   = input.bool(true, "Show OTE zone")
+showLevels = input.bool(true, "Show ENTRY/SL/TP lines")
+showDash   = input.bool(true, "Show dashboard")
+alertOn    = input.bool(true, "Alerts on new OTE setup")
+
+teal = #2dd4bf
+gold = #e3b341
+rose = #fb7185
+navy = #0d1f38
+
+// --- pivots (confirmed pivotLen bars later, no repaint of past) ---
+ph = ta.pivothigh(high, pivotLen, pivotLen)
+pl = ta.pivotlow(low, pivotLen, pivotLen)
+
+var float lastHi = na
+var int   lastHiBar = na
+var float prevHi = na
+var float lastLo = na
+var int   lastLoBar = na
+var float prevLo = na
+
+var box  zoneBox = na
+var line lnEntry = na
+var line lnSl = na
+var line lnTp1 = na
+var line lnTp2 = na
+var line lnTp3 = na
+var label lbEntry = na
+var string dashSide = "—"
+var float dashEntry = na
+var float dashSl = na
+var float dashTp2 = na
+
+drawSetup(side, legA, legB, aBar, bBar) =>
+    d = side == "LONG" ? 1 : -1
+    leg = math.abs(legB - legA)
+    entry = legB - d * oteLevel * leg
+    sl = legA
+    risk = math.abs(entry - sl)
+    tp1 = entry + d * 1.5 * risk
+    tp2 = entry + d * 2.0 * risk
+    tp3 = entry + d * 3.0 * risk
+    zTop = legB - d * 0.618 * leg
+    zBot = legB - d * 0.790 * leg
+    box.delete(zoneBox)
+    line.delete(lnEntry)
+    line.delete(lnSl)
+    line.delete(lnTp1)
+    line.delete(lnTp2)
+    line.delete(lnTp3)
+    label.delete(lbEntry)
+    right = bar_index + 30
+    if showZone
+        zoneBox := box.new(bBar, math.max(zTop, zBot), right, math.min(zTop, zBot),
+             border_color=color.new(gold, 20), bgcolor=color.new(gold, 88),
+             text="OTE 0.618–0.790", text_color=gold, text_size=size.small)
+    if showLevels
+        lnEntry := line.new(bBar, entry, right, entry, color=gold, width=2, style=line.style_dashed)
+        lnSl    := line.new(bBar, sl, right, sl, color=rose, width=2)
+        lnTp1   := line.new(bBar, tp1, right, tp1, color=teal, width=1, style=line.style_dotted)
+        lnTp2   := line.new(bBar, tp2, right, tp2, color=teal, width=2, style=line.style_dashed)
+        lnTp3   := line.new(bBar, tp3, right, tp3, color=teal, width=1, style=line.style_dotted)
+        lbEntry := label.new(right, entry,
+             side + " ENTRY " + str.tostring(entry, format.mintick) +
+             "\nSL " + str.tostring(sl, format.mintick) +
+             "  TP2 " + str.tostring(tp2, format.mintick),
+             style=label.style_label_left, color=navy, textcolor=color.white, size=size.small)
+    dashSide := side
+    dashEntry := entry
+    dashSl := sl
+    dashTp2 := tp2
+    [entry, sl, tp2]
+
+// LONG: new swing high breaks previous swing high (BOS up), leg from last low
+if not na(ph)
+    if not na(lastLo) and not na(prevHi) and ph > prevHi
+        [e, s, t] = drawSetup("LONG", lastLo, ph, lastLoBar, bar_index - pivotLen)
+        if alertOn
+            alert("SMS OTE LONG " + syminfo.ticker + " entry " + str.tostring(e, format.mintick) +
+                  " SL " + str.tostring(s, format.mintick) + " TP2 " + str.tostring(t, format.mintick),
+                  alert.freq_once_per_bar_close)
+    prevHi := lastHi
+    lastHi := ph
+    lastHiBar := bar_index - pivotLen
+
+// SHORT: new swing low breaks previous swing low (BOS down), leg from last high
+if not na(pl)
+    if not na(lastHi) and not na(prevLo) and pl < prevLo
+        [e, s, t] = drawSetup("SHORT", lastHi, pl, lastHiBar, bar_index - pivotLen)
+        if alertOn
+            alert("SMS OTE SHORT " + syminfo.ticker + " entry " + str.tostring(e, format.mintick) +
+                  " SL " + str.tostring(s, format.mintick) + " TP2 " + str.tostring(t, format.mintick),
+                  alert.freq_once_per_bar_close)
+    prevLo := lastLo
+    lastLo := pl
+    lastLoBar := bar_index - pivotLen
+
+// --- clean dashboard ---
+var table dash = table.new(position.top_right, 2, 5,
+     bgcolor=color.new(navy, 8), border_color=color.new(teal, 40), border_width=1)
+if showDash and barstate.islast
+    table.cell(dash, 0, 0, "🎯 SMS OTE", text_color=gold, text_size=size.small)
+    table.cell(dash, 1, 0, dashSide, text_color=dashSide == "LONG" ? teal : rose, text_size=size.small)
+    table.cell(dash, 0, 1, "Entry 0.705", text_color=color.white, text_size=size.small)
+    table.cell(dash, 1, 1, str.tostring(dashEntry, format.mintick), text_color=gold, text_size=size.small)
+    table.cell(dash, 0, 2, "SL", text_color=color.white, text_size=size.small)
+    table.cell(dash, 1, 2, str.tostring(dashSl, format.mintick), text_color=rose, text_size=size.small)
+    table.cell(dash, 0, 3, "TP2 +2R", text_color=color.white, text_size=size.small)
+    table.cell(dash, 1, 3, str.tostring(dashTp2, format.mintick), text_color=teal, text_size=size.small)
+    table.cell(dash, 0, 4, "TP1 +1.5R partial", text_color=color.white, text_size=size.small)
+    table.cell(dash, 1, 4, "SL→entry after", text_color=color.white, text_size=size.small)
