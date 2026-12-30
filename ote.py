@@ -210,6 +210,68 @@ def manage(state, prices):
             state["open"].remove(p)
             state["log"].append(f"{p['name']} {p['side']} closed {'TP2' if hit_tp else 'SL/BE'} {r:+.2f}R ${pnl:+.2f}")
 
+
+# --- Telegram alerts (closed-app): token/chat from env (GitHub Actions secrets).
+# Events: ORDER PENDING placed, RUNNING filled, +1.5R partial/BE, closed TP/SL, expired.
+# Deduped via state["alerted"] keys; no token -> prints dry-run, never crashes scan.
+def _tg_send(text):
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    chats = [c.strip() for c in os.environ.get("TELEGRAM_CHAT_ID", "").split(",") if c.strip()]
+    if not token or not chats:
+        print("TELEGRAM (dry-run, secrets not set):", text.replace(chr(10), " | "))
+        return False
+    import urllib.request
+    ok = True
+    for chat in chats:
+        try:
+            req = urllib.request.Request(
+                f"https://api.telegram.org/bot{token}/sendMessage",
+                data=json.dumps({"chat_id": chat, "text": text}).encode(),
+                headers={"Content-Type": "application/json"})
+            urllib.request.urlopen(req, timeout=15).read()
+        except Exception as e:
+            print("TELEGRAM failed", chat, e); ok = False
+    return ok
+
+def _order_key(p):
+    return f"{p.get('market')}:{p.get('side')}:{round(float(p.get('entry',0)),2)}"
+
+def _order_card(icon, title, p, note):
+    return (f"{icon} OTE Desk — {title}\n"
+            f"{p['name']} {p['side']} · Grade {p.get('grade','A')} · {p.get('agree','')}\n"
+            f"🎯 Entry {p['entry']:,.2f}\n🛑 SL {p['sl']:,.2f}\n"
+            f"✅ TP1 {p['tp1']:,.2f} (+1.5R partial) · TP2 {p['tp2']:,.2f} (+2R) · TP3 {p['tp3']:,.2f}\n"
+            f"{note}\nPaper only · https://shammashamza.github.io/ote-desk-bot/")
+
+def telegram_events(state, prev_pending, prev_open, prev_closed):
+    """Diff pre/post scan state, send one alert per genuine transition."""
+    alerted = state.setdefault("alerted", [])
+    def send(key, text):
+        if key in alerted: return
+        if _tg_send(text): alerted.append(key)  # failed/no-secret: retry next scan, never lose alert
+    pend_now = {_order_key(p): p for p in state["pending"]}
+    open_now = {_order_key(p): p for p in state["open"]}
+    for k, p in pend_now.items():
+        if k not in prev_pending and k not in prev_open:
+            send(k+":pending", _order_card("🟡", "ORDER PENDING", p,
+                 f"Limit waiting fill · expires {str(p.get('expires',''))[:16]} UTC"))
+    for k, p in open_now.items():
+        if k not in prev_open:
+            send(k+":running", _order_card("🟢", "RUNNING — filled", p, "Entry reached — trade is live."))
+        if p.get("partial_done"):
+            send(k+":partial", _order_card("🛡️", "+1.5R PARTIAL — SL to entry", p,
+                 "50% closed (+0.75R locked), rest running risk-free to TP2."))
+    for k, p in prev_pending.items():
+        if k not in pend_now and k not in open_now:
+            send(k+":expired", _order_card("⌛", "ORDER EXPIRED unfilled", p, "No fill in 24h — order cancelled, no loss."))
+    for c in state["closed_pnl"][prev_closed:]:
+        icon = "✅" if c["r"] > 0 else "❌" if c["r"] < 0 else "🟡"
+        send(f"closed:{c['name']}:{c['side']}:{state['closed']}:{c['r']}",
+             f"{icon} OTE Desk — CLOSED {c['r']:+.2f}R (${c['pnl']:+.2f})\n"
+             f"{c['name']} {c['side']} · Balance ${state['balance']:,.2f}\n"
+             f"Paper only · https://shammashamza.github.io/ote-desk-bot/")
+    state["alerted"] = alerted[-200:]
+
 def correlation_block(market_id, side):
     """Block duplicate USD/index exposure vs Routine Desk open trades."""
     try:
@@ -254,6 +316,9 @@ def news_blackout():
 
 def scan():
     state = load_state()
+    prev_pending = {_order_key(p): p for p in state["pending"]}
+    prev_open = {_order_key(p): dict(p) for p in state["open"]}
+    prev_closed = len(state["closed_pnl"])
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     news, news_score = R.scan_news()
     cards, prices = [], {}
@@ -309,6 +374,7 @@ def scan():
               (f" | OTE {setup['side']} entry {setup['entry']:,.2f} SL {setup['sl']:,.2f} "
                f"TP2 {setup['tp2']:,.2f}" if setup else " | no OTE setup"))
     manage(state, prices)
+    telegram_events(state, prev_pending, prev_open, prev_closed)
     save_state(state)
     desk = {"updated": datetime.now(timezone.utc).isoformat(), "balance": state["balance"],
             "open": state["open"], "pending": state["pending"], "cards": cards,
