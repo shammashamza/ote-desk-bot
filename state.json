@@ -6,5 +6,6 @@
   "wins": 0,
   "closed_pnl": [],
   "trades_today": {},
-  "log": []
+  "log": [],
+  "alerted": []
 }
