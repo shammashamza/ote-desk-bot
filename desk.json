@@ -1,70 +1,14 @@
 {
-  "updated": "2026-12-30T07:33:36.536086+00:00",
+  "updated": "2026-12-30T15:33:34.271397+00:00",
   "balance": 100.0,
   "open": [],
   "pending": [],
   "cards": [
     {
       "name": "GOLD",
-      "price": 3560.39,
-      "score": -31.0,
+      "price": 3543.55,
+      "score": -22.6,
       "candles": [
-        {
-          "t": 1798117200,
-          "o": 3638.76,
-          "h": 3649.22,
-          "l": 3635.99,
-          "c": 3643.8
-        },
-        {
-          "t": 1798120800,
-          "o": 3643.77,
-          "h": 3643.86,
-          "l": 3631.34,
-          "c": 3640.68
-        },
-        {
-          "t": 1798124400,
-          "o": 3640.72,
-          "h": 3648.8,
-          "l": 3633.32,
-          "c": 3634.71
-        },
-        {
-          "t": 1798128000,
-          "o": 3634.64,
-          "h": 3637.84,
-          "l": 3628.55,
-          "c": 3633.17
-        },
-        {
-          "t": 1798131600,
-          "o": 3633.24,
-          "h": 3634.94,
-          "l": 3627.6,
-          "c": 3630.0
-        },
-        {
-          "t": 1798135200,
-          "o": 3630.05,
-          "h": 3640.47,
-          "l": 3630.05,
-          "c": 3636.68
-        },
-        {
-          "t": 1798416000,
-          "o": 3622.58,
-          "h": 3635.84,
-          "l": 3616.58,
-          "c": 3634.86
-        },
-        {
-          "t": 1798419600,
-          "o": 3634.98,
-          "h": 3643.09,
-          "l": 3607.67,
-          "c": 3617.37
-        },
         {
           "t": 1798423200,
           "o": 3617.65,
@@ -426,53 +370,109 @@
           "t": 1798614000,
           "o": 3567.02,
           "h": 3568.45,
-          "l": 3560.28,
-          "c": 3560.41
+          "l": 3557.41,
+          "c": 3562.77
+        },
+        {
+          "t": 1798617600,
+          "o": 3562.94,
+          "h": 3568.15,
+          "l": 3552.97,
+          "c": 3553.11
+        },
+        {
+          "t": 1798621200,
+          "o": 3553.11,
+          "h": 3557.33,
+          "l": 3547.48,
+          "c": 3549.06
+        },
+        {
+          "t": 1798624800,
+          "o": 3549.07,
+          "h": 3551.05,
+          "l": 3543.63,
+          "c": 3544.99
+        },
+        {
+          "t": 1798628400,
+          "o": 3545.0,
+          "h": 3545.78,
+          "l": 3532.5,
+          "c": 3534.13
+        },
+        {
+          "t": 1798632000,
+          "o": 3534.13,
+          "h": 3539.16,
+          "l": 3526.79,
+          "c": 3527.74
+        },
+        {
+          "t": 1798635600,
+          "o": 3527.76,
+          "h": 3540.92,
+          "l": 3521.63,
+          "c": 3538.46
+        },
+        {
+          "t": 1798639200,
+          "o": 3538.47,
+          "h": 3558.36,
+          "l": 3538.34,
+          "c": 3556.73
+        },
+        {
+          "t": 1798642800,
+          "o": 3557.02,
+          "h": 3558.7,
+          "l": 3543.17,
+          "c": 3543.69
         }
       ],
       "grade": "C",
       "setup": {
         "side": "SHORT",
-        "leg_a": 3599.31,
-        "leg_b": 3537.59,
-        "leg_end_i": 108,
+        "leg_a": 3556.69,
+        "leg_b": 3521.63,
+        "leg_end_i": 117,
         "fib": {
-          "0.500": 3568.45,
-          "0.618": 3575.73296,
-          "0.705": 3581.1026,
-          "0.790": 3586.3488
+          "0.500": 3539.16,
+          "0.618": 3543.29708,
+          "0.705": 3546.3473,
+          "0.790": 3549.3274
         },
-        "entry": 3581.1026,
-        "sl": 3599.31,
-        "tp1": 3553.7915,
-        "tp2": 3544.6878,
-        "tp3": 3526.4804,
-        "risk_dist": 18.2074,
+        "entry": 3546.3473,
+        "sl": 3556.69,
+        "tp1": 3530.83325,
+        "tp2": 3525.6619,
+        "tp3": 3515.3192,
+        "risk_dist": 10.3427,
         "fvg_overlap": true,
         "sweep_before": true,
-        "dist_to_entry_pct": 0.582
+        "dist_to_entry_pct": 0.079
       },
       "votes": [
         {
           "agent": "SCAN",
           "role": "Trend scanner",
           "vote": "NO",
-          "conf": 31,
-          "reason": "2/3 TF aligned, score -31 (15m +27 / 1h -30 / 4h -74)"
+          "conf": 23,
+          "reason": "2/3 TF aligned, score -23 (15m +65 / 1h -31 / 4h -75)"
         },
         {
           "agent": "FUND",
           "role": "News / macro",
           "vote": "SHORT",
-          "conf": 30,
-          "reason": "Headline sentiment +0, day -1.51%"
+          "conf": 18,
+          "reason": "Headline sentiment +0, day -0.88%"
         },
         {
           "agent": "BOOK",
           "role": "Liquidity proxy",
           "vote": "SHORT",
-          "conf": 31,
-          "reason": "Price at 31% of day range, ATR 0.32% (proxy, no order-book feed)"
+          "conf": 39,
+          "reason": "Price at 39% of day range, ATR 0.36% (proxy, no order-book feed)"
         },
         {
           "agent": "SKEPTIC",
@@ -498,9 +498,9 @@
         {
           "agent": "TIME MACHINE",
           "role": "Monte Carlo simulator",
-          "vote": "SHORT",
-          "conf": 61,
-          "reason": "2,000 sims x 20 trades: median $101.17, 10th $93.42, 90th $109.57, EV +0.09R/trade"
+          "vote": "NO",
+          "conf": 55,
+          "reason": "2,000 sims x 20 trades: median $101.17, 10th $93.42, 90th $109.57, EV +0.04R/trade"
         },
         {
           "agent": "STRUCTURE",
@@ -514,7 +514,7 @@
           "role": "Trend regime + session",
           "vote": "SHORT",
           "conf": 62,
-          "reason": "ADX(1h) 25 (trending), London killzone 7.5h UTC"
+          "reason": "ADX(1h) 25 (trending), New York killzone 15.6h UTC"
         },
         {
           "agent": "JOURNAL",
@@ -534,22 +534,22 @@
           "agent": "CANDLE",
           "role": "15m candle confirmation",
           "vote": "SHORT",
-          "conf": 64,
-          "reason": "15m body 84% in direction, rejection wick 7% \u2014 confirmed"
+          "conf": 61,
+          "reason": "15m body 88% in direction, rejection wick 0% \u2014 confirmed"
         },
         {
           "agent": "SPREAD",
           "role": "Cost / liquidity check",
           "vote": "SHORT",
           "conf": 55,
-          "reason": "No bid/ask in feed \u2014 session liquidity proxy: London killzone"
+          "reason": "No bid/ask in feed \u2014 session liquidity proxy: New York killzone"
         },
         {
           "agent": "FIB",
           "role": "OTE zone quality",
           "vote": "SHORT",
           "conf": 85,
-          "reason": "Leg 3,599.31->3,537.59, OTE 0.705 @ 3,581.10, zone width 10.62, price 0.58% from entry"
+          "reason": "Leg 3,556.69->3,521.63, OTE 0.705 @ 3,546.35, zone width 6.03, price 0.08% from entry"
         },
         {
           "agent": "CONFLUENCE",
@@ -563,81 +563,18 @@
           "role": "Level accuracy / RR",
           "vote": "SHORT",
           "conf": 90,
-          "reason": "Entry 3,581.10 SL 3,599.31 TP1 3,553.79 TP2 3,544.69 TP3 3,526.48 = 2.0R to TP2, 50% partial +1.5R then SL->entry, expiry 24h"
-        },
-        {
-          "agent": "CORR GUARD",
-          "role": "Cross-bot exposure",
-          "vote": "VETO",
-          "conf": 100,
-          "reason": "Routine Desk already EURUSD SHORT \u2014 same exposure"
+          "reason": "Entry 3,546.35 SL 3,556.69 TP1 3,530.83 TP2 3,525.66 TP3 3,515.32 = 2.0R to TP2, 50% partial +1.5R then SL->entry, expiry 24h"
         }
       ],
-      "agree": 13,
+      "agree": 12,
       "decision": "NO TRADE",
       "feed": "Deriv"
     },
     {
       "name": "NASDAQ",
-      "price": 27835.6,
-      "score": -14.6,
+      "price": 27740.95,
+      "score": -35.4,
       "candles": [
-        {
-          "t": 1797969600,
-          "o": 27442.15,
-          "h": 27551.95,
-          "l": 27409.35,
-          "c": 27516.95
-        },
-        {
-          "t": 1797973200,
-          "o": 27528.75,
-          "h": 27528.75,
-          "l": 27528.75,
-          "c": 27528.75
-        },
-        {
-          "t": 1798009200,
-          "o": 27401.4,
-          "h": 27585.5,
-          "l": 27399.9,
-          "c": 27572.5
-        },
-        {
-          "t": 1798012800,
-          "o": 27571.4,
-          "h": 27571.4,
-          "l": 27497.0,
-          "c": 27511.7
-        },
-        {
-          "t": 1798016400,
-          "o": 27512.7,
-          "h": 27564.5,
-          "l": 27495.3,
-          "c": 27526.0
-        },
-        {
-          "t": 1798020000,
-          "o": 27527.5,
-          "h": 27567.9,
-          "l": 27518.9,
-          "c": 27549.0
-        },
-        {
-          "t": 1798023600,
-          "o": 27549.2,
-          "h": 27565.4,
-          "l": 27508.3,
-          "c": 27511.0
-        },
-        {
-          "t": 1798027200,
-          "o": 27511.7,
-          "h": 27549.2,
-          "l": 27495.5,
-          "c": 27543.3
-        },
         {
           "t": 1798030800,
           "o": 27543.3,
@@ -999,8 +936,64 @@
           "t": 1798614000,
           "o": 27857.4,
           "h": 27860.4,
-          "l": 27821.4,
-          "c": 27836.0
+          "l": 27817.9,
+          "c": 27829.0
+        },
+        {
+          "t": 1798617600,
+          "o": 27829.9,
+          "h": 27830.0,
+          "l": 27783.2,
+          "c": 27814.4
+        },
+        {
+          "t": 1798621200,
+          "o": 27813.0,
+          "h": 27860.9,
+          "l": 27808.7,
+          "c": 27847.1
+        },
+        {
+          "t": 1798624800,
+          "o": 27844.9,
+          "h": 27853.4,
+          "l": 27814.1,
+          "c": 27846.7
+        },
+        {
+          "t": 1798628400,
+          "o": 27847.4,
+          "h": 27895.5,
+          "l": 27825.0,
+          "c": 27883.6
+        },
+        {
+          "t": 1798632000,
+          "o": 27884.9,
+          "h": 27933.2,
+          "l": 27867.4,
+          "c": 27916.9
+        },
+        {
+          "t": 1798635600,
+          "o": 27916.7,
+          "h": 27924.2,
+          "l": 27873.0,
+          "c": 27893.1
+        },
+        {
+          "t": 1798639200,
+          "o": 27892.9,
+          "h": 27903.4,
+          "l": 27769.15,
+          "c": 27849.45
+        },
+        {
+          "t": 1798642800,
+          "o": 27850.15,
+          "h": 27857.55,
+          "l": 27727.15,
+          "c": 27740.95
         }
       ],
       "grade": "C",
@@ -1023,29 +1016,29 @@
         "risk_dist": 74.458,
         "fvg_overlap": false,
         "sweep_before": true,
-        "dist_to_entry_pct": 0.143
+        "dist_to_entry_pct": 0.484
       },
       "votes": [
         {
           "agent": "SCAN",
           "role": "Trend scanner",
           "vote": "NO",
-          "conf": 15,
-          "reason": "2/3 TF aligned, score -15 (15m +71 / 1h -34 / 4h +30)"
+          "conf": 35,
+          "reason": "2/3 TF aligned, score -35 (15m -80 / 1h -34 / 4h -5)"
         },
         {
           "agent": "FUND",
           "role": "News / macro",
-          "vote": "NO",
-          "conf": 1,
-          "reason": "Headline sentiment +0, day +0.07%"
+          "vote": "SHORT",
+          "conf": 15,
+          "reason": "Headline sentiment +0, day -0.77%"
         },
         {
           "agent": "BOOK",
           "role": "Liquidity proxy",
-          "vote": "SHORT",
-          "conf": 53,
-          "reason": "Price at 53% of day range, ATR 0.26% (proxy, no order-book feed)"
+          "vote": "NO",
+          "conf": 14,
+          "reason": "Price at 14% of day range, ATR 0.28% (proxy, no order-book feed)"
         },
         {
           "agent": "SKEPTIC",
@@ -1071,23 +1064,23 @@
         {
           "agent": "TIME MACHINE",
           "role": "Monte Carlo simulator",
-          "vote": "NO",
-          "conf": 49,
-          "reason": "2,000 sims x 20 trades: median $98.52, 10th $93.42, 90th $106.69, EV -0.01R/trade"
+          "vote": "SHORT",
+          "conf": 64,
+          "reason": "2,000 sims x 20 trades: median $101.17, 10th $95.93, 90th $109.57, EV +0.11R/trade"
         },
         {
           "agent": "STRUCTURE",
           "role": "SMC sweep/FVG/BOS proxy",
-          "vote": "NO",
-          "conf": 0,
-          "reason": "No day-range sweep, no EMA21 reclaim, no 15m BOS (scanner proxy)"
+          "vote": "SHORT",
+          "conf": 67,
+          "reason": "No day-range sweep, EMA21 reclaimed, 15m BOS momentum (scanner proxy)"
         },
         {
           "agent": "REGIME",
           "role": "Trend regime + session",
           "vote": "SHORT",
           "conf": 62,
-          "reason": "ADX(1h) 25 (trending), London killzone 7.5h UTC"
+          "reason": "ADX(1h) 25 (trending), New York killzone 15.6h UTC"
         },
         {
           "agent": "JOURNAL",
@@ -1107,22 +1100,22 @@
           "agent": "CANDLE",
           "role": "15m candle confirmation",
           "vote": "SHORT",
-          "conf": 64,
-          "reason": "15m body 73% in direction, rejection wick 18% \u2014 confirmed"
+          "conf": 53,
+          "reason": "15m body 73% in direction, rejection wick 2% \u2014 confirmed"
         },
         {
           "agent": "SPREAD",
           "role": "Cost / liquidity check",
           "vote": "SHORT",
           "conf": 55,
-          "reason": "No bid/ask in feed \u2014 session liquidity proxy: London killzone"
+          "reason": "No bid/ask in feed \u2014 session liquidity proxy: New York killzone"
         },
         {
           "agent": "FIB",
           "role": "OTE zone quality",
           "vote": "SHORT",
           "conf": 85,
-          "reason": "Leg 27,949.75->27,697.35, OTE 0.705 @ 27,875.29, zone width 43.41, price 0.14% from entry"
+          "reason": "Leg 27,949.75->27,697.35, OTE 0.705 @ 27,875.29, zone width 43.41, price 0.48% from entry"
         },
         {
           "agent": "CONFLUENCE",
@@ -1139,71 +1132,15 @@
           "reason": "Entry 27,875.29 SL 27,949.75 TP1 27,763.60 TP2 27,726.38 TP3 27,651.92 = 2.0R to TP2, 50% partial +1.5R then SL->entry, expiry 24h"
         }
       ],
-      "agree": 11,
+      "agree": 13,
       "decision": "NO TRADE",
       "feed": "Deriv"
     },
     {
       "name": "SPX500",
-      "price": 7400.6,
-      "score": -3.7,
+      "price": 7378.5,
+      "score": -41.6,
       "candles": [
-        {
-          "t": 1797969600,
-          "o": 7304.6,
-          "h": 7322.4,
-          "l": 7301.1,
-          "c": 7315.4
-        },
-        {
-          "t": 1797973200,
-          "o": 7317.9,
-          "h": 7317.9,
-          "l": 7317.9,
-          "c": 7317.9
-        },
-        {
-          "t": 1798009200,
-          "o": 7302.7,
-          "h": 7329.4,
-          "l": 7302.2,
-          "c": 7326.9
-        },
-        {
-          "t": 1798012800,
-          "o": 7326.5,
-          "h": 7328.2,
-          "l": 7312.7,
-          "c": 7324.0
-        },
-        {
-          "t": 1798016400,
-          "o": 7324.5,
-          "h": 7331.0,
-          "l": 7320.0,
-          "c": 7323.1
-        },
-        {
-          "t": 1798020000,
-          "o": 7323.2,
-          "h": 7330.5,
-          "l": 7322.7,
-          "c": 7327.7
-        },
-        {
-          "t": 1798023600,
-          "o": 7327.7,
-          "h": 7331.2,
-          "l": 7324.2,
-          "c": 7326.7
-        },
-        {
-          "t": 1798027200,
-          "o": 7327.0,
-          "h": 7334.4,
-          "l": 7324.9,
-          "c": 7330.5
-        },
         {
           "t": 1798030800,
           "o": 7330.6,
@@ -1565,8 +1502,64 @@
           "t": 1798614000,
           "o": 7404.5,
           "h": 7405.1,
-          "l": 7397.8,
-          "c": 7400.6
+          "l": 7396.8,
+          "c": 7399.6
+        },
+        {
+          "t": 1798617600,
+          "o": 7399.7,
+          "h": 7400.1,
+          "l": 7391.2,
+          "c": 7395.3
+        },
+        {
+          "t": 1798621200,
+          "o": 7395.1,
+          "h": 7401.8,
+          "l": 7395.1,
+          "c": 7399.1
+        },
+        {
+          "t": 1798624800,
+          "o": 7398.8,
+          "h": 7399.6,
+          "l": 7392.3,
+          "c": 7396.7
+        },
+        {
+          "t": 1798628400,
+          "o": 7396.8,
+          "h": 7404.1,
+          "l": 7393.3,
+          "c": 7402.1
+        },
+        {
+          "t": 1798632000,
+          "o": 7402.3,
+          "h": 7411.3,
+          "l": 7399.8,
+          "c": 7409.3
+        },
+        {
+          "t": 1798635600,
+          "o": 7409.6,
+          "h": 7409.6,
+          "l": 7400.1,
+          "c": 7404.1
+        },
+        {
+          "t": 1798639200,
+          "o": 7404.1,
+          "h": 7405.8,
+          "l": 7389.3,
+          "c": 7393.1
+        },
+        {
+          "t": 1798642800,
+          "o": 7393.3,
+          "h": 7397.6,
+          "l": 7377.0,
+          "c": 7378.5
         }
       ],
       "grade": "C",
@@ -1589,29 +1582,29 @@
         "risk_dist": 12.626,
         "fvg_overlap": true,
         "sweep_before": true,
-        "dist_to_entry_pct": 0.09
+        "dist_to_entry_pct": 0.39
       },
       "votes": [
         {
           "agent": "SCAN",
           "role": "Trend scanner",
           "vote": "NO",
-          "conf": 4,
-          "reason": "2/3 TF aligned, score -4 (15m +71 / 1h -65 / 4h +35)"
+          "conf": 42,
+          "reason": "2/3 TF aligned, score -42 (15m -82 / 1h -77 / 4h +27)"
         },
         {
           "agent": "FUND",
           "role": "News / macro",
-          "vote": "NO",
-          "conf": 1,
-          "reason": "Headline sentiment +0, day +0.03%"
+          "vote": "SHORT",
+          "conf": 12,
+          "reason": "Headline sentiment +0, day -0.58%"
         },
         {
           "agent": "BOOK",
           "role": "Liquidity proxy",
-          "vote": "SHORT",
-          "conf": 47,
-          "reason": "Price at 47% of day range, ATR 0.14% (proxy, no order-book feed)"
+          "vote": "NO",
+          "conf": 3,
+          "reason": "Price at 3% of day range, ATR 0.16% (proxy, no order-book feed)"
         },
         {
           "agent": "SKEPTIC",
@@ -1637,23 +1630,23 @@
         {
           "agent": "TIME MACHINE",
           "role": "Monte Carlo simulator",
-          "vote": "NO",
-          "conf": 41,
-          "reason": "2,000 sims x 20 trades: median $98.52, 10th $90.97, 90th $106.69, EV -0.07R/trade"
+          "vote": "SHORT",
+          "conf": 68,
+          "reason": "2,000 sims x 20 trades: median $103.89, 10th $95.93, 90th $112.52, EV +0.15R/trade"
         },
         {
           "agent": "STRUCTURE",
           "role": "SMC sweep/FVG/BOS proxy",
-          "vote": "NO",
-          "conf": 0,
-          "reason": "No day-range sweep, no EMA21 reclaim, no 15m BOS (scanner proxy)"
+          "vote": "SHORT",
+          "conf": 67,
+          "reason": "No day-range sweep, EMA21 reclaimed, 15m BOS momentum (scanner proxy)"
         },
         {
           "agent": "REGIME",
           "role": "Trend regime + session",
           "vote": "SHORT",
           "conf": 62,
-          "reason": "ADX(1h) 25 (trending), London killzone 7.5h UTC"
+          "reason": "ADX(1h) 25 (trending), New York killzone 15.6h UTC"
         },
         {
           "agent": "JOURNAL",
@@ -1673,22 +1666,22 @@
           "agent": "CANDLE",
           "role": "15m candle confirmation",
           "vote": "SHORT",
-          "conf": 58,
-          "reason": "15m body 67% in direction, rejection wick 17% \u2014 confirmed"
+          "conf": 55,
+          "reason": "15m body 74% in direction, rejection wick 4% \u2014 confirmed"
         },
         {
           "agent": "SPREAD",
           "role": "Cost / liquidity check",
           "vote": "SHORT",
           "conf": 55,
-          "reason": "No bid/ask in feed \u2014 session liquidity proxy: London killzone"
+          "reason": "No bid/ask in feed \u2014 session liquidity proxy: New York killzone"
         },
         {
           "agent": "FIB",
           "role": "OTE zone quality",
           "vote": "SHORT",
           "conf": 85,
-          "reason": "Leg 7,419.90->7,377.10, OTE 0.705 @ 7,407.27, zone width 7.36, price 0.09% from entry"
+          "reason": "Leg 7,419.90->7,377.10, OTE 0.705 @ 7,407.27, zone width 7.36, price 0.39% from entry"
         },
         {
           "agent": "CONFLUENCE",
@@ -1705,7 +1698,7 @@
           "reason": "Entry 7,407.27 SL 7,419.90 TP1 7,388.34 TP2 7,382.02 TP3 7,369.40 = 2.0R to TP2, 50% partial +1.5R then SL->entry, expiry 24h"
         }
       ],
-      "agree": 11,
+      "agree": 13,
       "decision": "NO TRADE",
       "feed": "Deriv"
     }
@@ -1725,16 +1718,6 @@
       "title": "Gold edges higher after two-session slide; Fed minutes in focus",
       "score": 0,
       "tag": "Neutral"
-    },
-    {
-      "title": "Gold prices fall as firm dollar, Fed rate hike expectations weigh on bullion",
-      "score": -1,
-      "tag": "Bearish"
-    },
-    {
-      "title": "Euronext wheat rises as euro hits 21-month low vs dollar",
-      "score": 1,
-      "tag": "Bullish"
     }
   ],
   "alerts": []
