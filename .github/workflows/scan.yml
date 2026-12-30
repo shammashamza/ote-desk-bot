@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
+    inputs:
+      test_telegram:
+        description: "Send a Telegram test alert"
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -11,11 +16,17 @@ concurrency:
 jobs:
   scan:
     runs-on: ubuntu-latest
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Telegram test alert
+        if: ${{ inputs.test_telegram }}
+        run: python3 -c "import ote; ok=ote._tg_send('🧪 OTE Desk TEST ALERT\nTelegram alerts are connected. You will get 🟡 ORDER PENDING, 🟢 RUNNING, 🛡️ partial/BE and ✅/❌ closed alerts here.\nPaper only · https://shammashamza.github.io/ote-desk-bot/'); print('telegram test:', ok); raise SystemExit(0 if ok else 1)"
       - name: Run OTE paper bot scan
         run: |
           python3 ote.py scan
