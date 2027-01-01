@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T22:23:15.993697+00:00",
+  "updated": "2027-01-01T02:57:30.498906+00:00",
   "balance": 100.0,
   "open": [],
   "pending": [
@@ -147,8 +147,8 @@
   "cards": [
     {
       "name": "GOLD",
-      "price": 3577.76,
-      "score": 36.5,
+      "price": 3571.39,
+      "score": 36.2,
       "candles": [
         {
           "t": 1798527600,
@@ -576,7 +576,7 @@
         "side": "LONG",
         "leg_a": 3548.44,
         "leg_b": 3593.95,
-        "leg_end_i": 112,
+        "leg_end_i": 108,
         "fib": {
           "0.500": 3571.195,
           "0.618": 3565.82482,
@@ -591,7 +591,7 @@
         "risk_dist": 13.42545,
         "fvg_overlap": true,
         "sweep_before": true,
-        "dist_to_entry_pct": 0.444
+        "dist_to_entry_pct": 0.267
       },
       "votes": [
         {
@@ -599,7 +599,7 @@
           "role": "Trend scanner",
           "vote": "NO",
           "conf": 36,
-          "reason": "2/3 TF aligned, score +36 (15m +28 / 1h +69 / 4h +6)"
+          "reason": "2/3 TF aligned, score +36 (15m +28 / 1h +69 / 4h +5)"
         },
         {
           "agent": "FUND",
@@ -611,9 +611,9 @@
         {
           "agent": "BOOK",
           "role": "Liquidity proxy",
-          "vote": "NO",
-          "conf": 19,
-          "reason": "Price at 81% of day range, ATR 0.41% (proxy, no order-book feed)"
+          "vote": "LONG",
+          "conf": 27,
+          "reason": "Price at 73% of day range, ATR 0.41% (proxy, no order-book feed)"
         },
         {
           "agent": "SKEPTIC",
@@ -627,7 +627,7 @@
           "role": "Position sizing",
           "vote": "LONG",
           "conf": 100,
-          "reason": "1% risk = $1.00, 0/2 open, 1/2 trades today"
+          "reason": "1% risk = $1.00, 0/2 open, 0/2 trades today"
         },
         {
           "agent": "UNLOAD",
@@ -640,22 +640,22 @@
           "agent": "TIME MACHINE",
           "role": "Monte Carlo simulator",
           "vote": "LONG",
-          "conf": 65,
+          "conf": 64,
           "reason": "2,000 sims x 20 trades: median $101.17, 10th $95.93, 90th $109.57, EV +0.12R/trade"
         },
         {
           "agent": "STRUCTURE",
           "role": "SMC sweep/FVG/BOS proxy",
-          "vote": "LONG",
-          "conf": 67,
-          "reason": "No day-range sweep, EMA21 reclaimed, 15m BOS momentum (scanner proxy)"
+          "vote": "NO",
+          "conf": 33,
+          "reason": "No day-range sweep, no EMA21 reclaim, 15m BOS momentum (scanner proxy)"
         },
         {
           "agent": "REGIME",
           "role": "Trend regime + session",
           "vote": "NO",
           "conf": 62,
-          "reason": "ADX(1h) 25 (trending), off-session 22.4h UTC"
+          "reason": "ADX(1h) 25 (trending), off-session 3.0h UTC"
         },
         {
           "agent": "JOURNAL",
@@ -690,7 +690,7 @@
           "role": "OTE zone quality",
           "vote": "LONG",
           "conf": 85,
-          "reason": "Leg 3,548.44->3,593.95, OTE 0.705 @ 3,561.87, zone width 7.83, price 0.44% from entry"
+          "reason": "Leg 3,548.44->3,593.95, OTE 0.705 @ 3,561.87, zone width 7.83, price 0.27% from entry"
         },
         {
           "agent": "CONFLUENCE",
@@ -713,8 +713,8 @@
     },
     {
       "name": "NASDAQ",
-      "price": 27260.05,
-      "score": -38.1,
+      "price": 27266.55,
+      "score": -37.8,
       "candles": [
         {
           "t": 1798135200,
@@ -1142,7 +1142,7 @@
         "side": "SHORT",
         "leg_a": 27598.75,
         "leg_b": 27026.05,
-        "leg_end_i": 75,
+        "leg_end_i": 71,
         "fib": {
           "0.500": 27312.4,
           "0.618": 27379.9786,
@@ -1157,7 +1157,7 @@
         "risk_dist": 168.9465,
         "fvg_overlap": true,
         "sweep_before": true,
-        "dist_to_entry_pct": 0.623
+        "dist_to_entry_pct": 0.599
       },
       "votes": [
         {
@@ -1165,7 +1165,7 @@
           "role": "Trend scanner",
           "vote": "NO",
           "conf": 38,
-          "reason": "2/3 TF aligned, score -38 (15m +69 / 1h -73 / 4h -75)"
+          "reason": "2/3 TF aligned, score -38 (15m +69 / 1h -74 / 4h -72)"
         },
         {
           "agent": "FUND",
@@ -1178,8 +1178,8 @@
           "agent": "BOOK",
           "role": "Liquidity proxy",
           "vote": "SHORT",
-          "conf": 26,
-          "reason": "Price at 26% of day range, ATR 0.42% (proxy, no order-book feed)"
+          "conf": 27,
+          "reason": "Price at 27% of day range, ATR 0.41% (proxy, no order-book feed)"
         },
         {
           "agent": "SKEPTIC",
@@ -1193,7 +1193,7 @@
           "role": "Position sizing",
           "vote": "SHORT",
           "conf": 100,
-          "reason": "1% risk = $1.00, 0/2 open, 1/2 trades today"
+          "reason": "1% risk = $1.00, 0/2 open, 0/2 trades today"
         },
         {
           "agent": "UNLOAD",
@@ -1206,7 +1206,7 @@
           "agent": "TIME MACHINE",
           "role": "Monte Carlo simulator",
           "vote": "SHORT",
-          "conf": 66,
+          "conf": 65,
           "reason": "2,000 sims x 20 trades: median $101.17, 10th $95.93, 90th $109.57, EV +0.13R/trade"
         },
         {
@@ -1221,7 +1221,7 @@
           "role": "Trend regime + session",
           "vote": "NO",
           "conf": 62,
-          "reason": "ADX(1h) 25 (trending), off-session 22.4h UTC"
+          "reason": "ADX(1h) 25 (trending), off-session 3.0h UTC"
         },
         {
           "agent": "JOURNAL",
@@ -1256,7 +1256,7 @@
           "role": "OTE zone quality",
           "vote": "SHORT",
           "conf": 85,
-          "reason": "Leg 27,598.75->27,026.05, OTE 0.705 @ 27,429.80, zone width 98.50, price 0.62% from entry"
+          "reason": "Leg 27,598.75->27,026.05, OTE 0.705 @ 27,429.80, zone width 98.50, price 0.60% from entry"
         },
         {
           "agent": "CONFLUENCE",
@@ -1279,8 +1279,8 @@
     },
     {
       "name": "SPX500",
-      "price": 7263.1,
-      "score": -55.7,
+      "price": 7264.8,
+      "score": -55.1,
       "candles": [
         {
           "t": 1798135200,
@@ -1708,7 +1708,7 @@
         "side": "SHORT",
         "leg_a": 7312.1,
         "leg_b": 7217.5,
-        "leg_end_i": 75,
+        "leg_end_i": 71,
         "fib": {
           "0.500": 7264.8,
           "0.618": 7275.9628,
@@ -1723,15 +1723,15 @@
         "risk_dist": 27.907,
         "fvg_overlap": true,
         "sweep_before": true,
-        "dist_to_entry_pct": 0.29
+        "dist_to_entry_pct": 0.267
       },
       "votes": [
         {
           "agent": "SCAN",
           "role": "Trend scanner",
           "vote": "SHORT",
-          "conf": 56,
-          "reason": "2/3 TF aligned, score -56 (15m +8 / 1h -76 / 4h -78)"
+          "conf": 55,
+          "reason": "2/3 TF aligned, score -55 (15m +8 / 1h -77 / 4h -75)"
         },
         {
           "agent": "FUND",
@@ -1759,7 +1759,7 @@
           "role": "Position sizing",
           "vote": "SHORT",
           "conf": 100,
-          "reason": "1% risk = $1.00, 0/2 open, 1/2 trades today"
+          "reason": "1% risk = $1.00, 0/2 open, 0/2 trades today"
         },
         {
           "agent": "UNLOAD",
@@ -1787,7 +1787,7 @@
           "role": "Trend regime + session",
           "vote": "NO",
           "conf": 62,
-          "reason": "ADX(1h) 25 (trending), off-session 22.4h UTC"
+          "reason": "ADX(1h) 25 (trending), off-session 3.0h UTC"
         },
         {
           "agent": "JOURNAL",
@@ -1822,7 +1822,7 @@
           "role": "OTE zone quality",
           "vote": "SHORT",
           "conf": 85,
-          "reason": "Leg 7,312.10->7,217.50, OTE 0.705 @ 7,284.19, zone width 16.27, price 0.29% from entry"
+          "reason": "Leg 7,312.10->7,217.50, OTE 0.705 @ 7,284.19, zone width 16.27, price 0.27% from entry"
         },
         {
           "agent": "CONFLUENCE",
