@@ -1,148 +1,7 @@
 {
   "balance": 100.0,
   "open": [],
-  "pending": [
-    {
-      "side": "SHORT",
-      "leg_a": 27933.2,
-      "leg_b": 27375.15,
-      "leg_end_i": 69,
-      "fib": {
-        "0.500": 27654.175,
-        "0.618": 27720.0249,
-        "0.705": 27768.57525,
-        "0.790": 27816.0095
-      },
-      "entry": 27768.57525,
-      "sl": 27933.2,
-      "tp1": 27521.63813,
-      "tp2": 27439.32575,
-      "tp3": 27274.701,
-      "risk_dist": 164.62475,
-      "fvg_overlap": true,
-      "sweep_before": false,
-      "dist_to_entry_pct": 1.213,
-      "market": "nasdaq",
-      "name": "NASDAQ",
-      "expires": "2027-01-01T08:47:35.278865+00:00",
-      "grade": "A",
-      "agree": "14/16",
-      "votes": [
-        {
-          "agent": "SCAN",
-          "role": "Trend scanner",
-          "vote": "SHORT",
-          "conf": 66,
-          "reason": "3/3 TF aligned, score -66 (15m -35 / 1h -81 / 4h -71)"
-        },
-        {
-          "agent": "FUND",
-          "role": "News / macro",
-          "vote": "SHORT",
-          "conf": 66,
-          "reason": "Headline sentiment -2, day -1.71%"
-        },
-        {
-          "agent": "BOOK",
-          "role": "Liquidity proxy",
-          "vote": "NO",
-          "conf": 11,
-          "reason": "Price at 11% of day range, ATR 0.33% (proxy, no order-book feed)"
-        },
-        {
-          "agent": "SKEPTIC",
-          "role": "Risk critic",
-          "vote": "SHORT",
-          "conf": 60,
-          "reason": "No red flag"
-        },
-        {
-          "agent": "SIZER",
-          "role": "Position sizing",
-          "vote": "SHORT",
-          "conf": 100,
-          "reason": "1% risk = $1.00, 0/2 open, 0/2 trades today"
-        },
-        {
-          "agent": "UNLOAD",
-          "role": "Exit planner",
-          "vote": "SHORT",
-          "conf": 80,
-          "reason": "SL 1.5xATR, TP 2.5xATR = 1.67R, breakeven at +1R, 112 slices"
-        },
-        {
-          "agent": "TIME MACHINE",
-          "role": "Monte Carlo simulator",
-          "vote": "SHORT",
-          "conf": 85,
-          "reason": "2,000 sims x 20 trades: median $106.69, 10th $98.52, 90th $115.55, EV +0.29R/trade"
-        },
-        {
-          "agent": "STRUCTURE",
-          "role": "SMC sweep/FVG/BOS proxy",
-          "vote": "SHORT",
-          "conf": 67,
-          "reason": "No day-range sweep, EMA21 reclaimed, 15m BOS momentum (scanner proxy)"
-        },
-        {
-          "agent": "REGIME",
-          "role": "Trend regime + session",
-          "vote": "SHORT",
-          "conf": 62,
-          "reason": "ADX(1h) 25 (trending), London killzone 8.8h UTC"
-        },
-        {
-          "agent": "JOURNAL",
-          "role": "Learns from own results",
-          "vote": "NO",
-          "conf": 30,
-          "reason": "Learning: only 0 closed NASDAQ paper trades (needs 3+ to vote yes)"
-        },
-        {
-          "agent": "CORRELATION",
-          "role": "DXY + exposure check",
-          "vote": "SHORT",
-          "conf": 60,
-          "reason": "No duplicate USD exposure (DXY feed unavailable)"
-        },
-        {
-          "agent": "CANDLE",
-          "role": "15m candle confirmation",
-          "vote": "SHORT",
-          "conf": 54,
-          "reason": "15m body 77% in direction, rejection wick 0% \u2014 confirmed"
-        },
-        {
-          "agent": "SPREAD",
-          "role": "Cost / liquidity check",
-          "vote": "SHORT",
-          "conf": 55,
-          "reason": "No bid/ask in feed \u2014 session liquidity proxy: London killzone"
-        },
-        {
-          "agent": "FIB",
-          "role": "OTE zone quality",
-          "vote": "SHORT",
-          "conf": 85,
-          "reason": "Leg 27,933.20->27,375.15, OTE 0.705 @ 27,768.58, zone width 95.98, price 1.21% from entry"
-        },
-        {
-          "agent": "CONFLUENCE",
-          "role": "Sweep/FVG/session stack",
-          "vote": "SHORT",
-          "conf": 67,
-          "reason": "FVG overlaps OTE zone, no pre-leg sweep, killzone (2/3)"
-        },
-        {
-          "agent": "PRECISION",
-          "role": "Level accuracy / RR",
-          "vote": "SHORT",
-          "conf": 90,
-          "reason": "Entry 27,768.58 SL 27,933.20 TP1 27,521.64 TP2 27,439.33 TP3 27,274.70 = 2.0R to TP2, 50% partial +1.5R then SL->entry, expiry 24h"
-        }
-      ]
-    }
-  ],
+  "pending": [],
   "closed": 0,
   "wins": 0,
   "closed_pnl": [],
@@ -150,7 +9,8 @@
     "2026-12-31": 1
   },
   "log": [
-    "NASDAQ SHORT OTE pending @ 27768.57525 Grade A 14/16"
+    "NASDAQ SHORT OTE pending @ 27768.57525 Grade A 14/16",
+    "NASDAQ SHORT OTE expired unfilled"
   ],
   "alerted": []
 }
