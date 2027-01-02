@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T00:08:37.106759+00:00",
+  "updated": "2027-01-02T05:57:54.940743+00:00",
   "balance": 100.0,
   "open": [],
   "pending": [],
@@ -435,7 +435,7 @@
         "side": "LONG",
         "leg_a": 3548.44,
         "leg_b": 3593.95,
-        "leg_end_i": 87,
+        "leg_end_i": 84,
         "fib": {
           "0.500": 3571.195,
           "0.618": 3565.82482,
@@ -500,7 +500,7 @@
           "role": "Monte Carlo simulator",
           "vote": "LONG",
           "conf": 62,
-          "reason": "2,000 sims x 20 trades: median $101.17, 10th $93.42, 90th $109.57, EV +0.10R/trade"
+          "reason": "2,000 sims x 20 trades: median $101.17, 10th $95.93, 90th $109.57, EV +0.10R/trade"
         },
         {
           "agent": "STRUCTURE",
@@ -575,13 +575,6 @@
       "price": 27234.1,
       "score": -36.7,
       "candles": [
-        {
-          "t": 1798135200,
-          "o": 28008.75,
-          "h": 28030.95,
-          "l": 27950.15,
-          "c": 27977.75
-        },
         {
           "t": 1798441200,
           "o": 27791.9,
@@ -1001,7 +994,7 @@
         "side": "SHORT",
         "leg_a": 27598.75,
         "leg_b": 27026.05,
-        "leg_end_i": 58,
+        "leg_end_i": 55,
         "fib": {
           "0.500": 27312.4,
           "0.618": 27379.9786,
@@ -1141,13 +1134,6 @@
       "price": 7265.61,
       "score": -30.8,
       "candles": [
-        {
-          "t": 1798135200,
-          "o": 7433.9,
-          "h": 7436.1,
-          "l": 7424.6,
-          "c": 7427.9
-        },
         {
           "t": 1798441200,
           "o": 7405.0,
@@ -1567,7 +1553,7 @@
         "side": "SHORT",
         "leg_a": 7312.1,
         "leg_b": 7217.5,
-        "leg_end_i": 58,
+        "leg_end_i": 55,
         "fib": {
           "0.500": 7264.8,
           "0.618": 7275.9628,
@@ -1673,8 +1659,8 @@
           "agent": "SPREAD",
           "role": "Cost / liquidity check",
           "vote": "NO",
-          "conf": 25,
-          "reason": "No bid/ask in feed \u2014 session liquidity proxy: off-session"
+          "conf": 0,
+          "reason": "Spread 337.1% of 1h ATR (too wide \u2014 cost eats edge)"
         },
         {
           "agent": "FIB",
